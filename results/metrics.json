@@ -1,0 +1,180 @@
+{
+  "bessel_max_rel_error_vs_mpmath": 2.4834686455405905e-13,
+  "sampler": [
+    {
+      "p": 3,
+      "kappa": 1.0,
+      "mean_len_sample": 0.3164293146042628,
+      "mean_len_theory": 0.3130352854993312,
+      "kappa_mle": 1.012327140887655,
+      "samples_per_s": 3847631.484605892
+    },
+    {
+      "p": 3,
+      "kappa": 10.0,
+      "mean_len_sample": 0.9002412749140195,
+      "mean_len_theory": 0.9000000041223069,
+      "kappa_mle": 10.02418545107532,
+      "samples_per_s": 7399550.181237495
+    },
+    {
+      "p": 3,
+      "kappa": 100.0,
+      "mean_len_sample": 0.9900114366294835,
+      "mean_len_theory": 0.989999999999995,
+      "kappa_mle": 100.11449724120658,
+      "samples_per_s": 5792239.32606326
+    },
+    {
+      "p": 3,
+      "kappa": 1000.0,
+      "mean_len_sample": 0.9990103650415307,
+      "mean_len_theory": 0.9989999999999944,
+      "kappa_mle": 1010.4736008995865,
+      "samples_per_s": 6955290.3502509855
+    },
+    {
+      "p": 10,
+      "kappa": 1.0,
+      "mean_len_sample": 0.09866351238382011,
+      "mean_len_theory": 0.09917838239971269,
+      "kappa_mle": 0.9947231121786725,
+      "samples_per_s": 1405105.2673233615
+    },
+    {
+      "p": 10,
+      "kappa": 10.0,
+      "mean_len_sample": 0.6320260007642682,
+      "mean_len_theory": 0.633668391623305,
+      "kappa_mle": 9.941923201090761,
+      "samples_per_s": 825317.1993159743
+    },
+    {
+      "p": 10,
+      "kappa": 100.0,
+      "mean_len_sample": 0.9557553094615583,
+      "mean_len_theory": 0.9557951728812452,
+      "kappa_mle": 99.90823615440347,
+      "samples_per_s": 972484.3810490894
+    },
+    {
+      "p": 10,
+      "kappa": 1000.0,
+      "mean_len_sample": 0.9955192800898502,
+      "mean_len_theory": 0.9955078828556903,
+      "kappa_mle": 1002.5480926099966,
+      "samples_per_s": 742494.374956
+    },
+    {
+      "p": 100,
+      "kappa": 1.0,
+      "mean_len_sample": 0.012522251691267283,
+      "mean_len_theory": 0.009999019796335717,
+      "kappa_mle": 1.2524177071249651,
+      "samples_per_s": 314760.03112268675
+    },
+    {
+      "p": 100,
+      "kappa": 10.0,
+      "mean_len_sample": 0.09888301315564972,
+      "mean_len_theory": 0.09903802650645954,
+      "kappa_mle": 9.984044651177964,
+      "samples_per_s": 385491.48815557716
+    },
+    {
+      "p": 100,
+      "kappa": 100.0,
+      "mean_len_sample": 0.6204122513385927,
+      "mean_len_theory": 0.6195656141853845,
+      "kappa_mle": 100.30644875125047,
+      "samples_per_s": 363251.8054611807
+    },
+    {
+      "p": 100,
+      "kappa": 1000.0,
+      "mean_len_sample": 0.9517188067495279,
+      "mean_len_theory": 0.9517008547077092,
+      "kappa_mle": 1000.381300894319,
+      "samples_per_s": 349118.9259482953
+    },
+    {
+      "p": 1000,
+      "kappa": 1.0,
+      "mean_len_sample": 0.007208886444318618,
+      "mean_len_theory": 0.0009999990019982344,
+      "kappa_mle": 7.2092603477422745,
+      "samples_per_s": 29885.216725119077
+    },
+    {
+      "p": 1000,
+      "kappa": 10.0,
+      "mean_len_sample": 0.012436718533362267,
+      "mean_len_theory": 0.009999002194764108,
+      "kappa_mle": 12.438638603110816,
+      "samples_per_s": 30245.907149552077
+    },
+    {
+      "p": 1000,
+      "kappa": 100.0,
+      "mean_len_sample": 0.09944268454220717,
+      "mean_len_theory": 0.09902139566536224,
+      "kappa_mle": 100.43391643863119,
+      "samples_per_s": 29805.672662416586
+    },
+    {
+      "p": 1000,
+      "kappa": 1000.0,
+      "mean_len_sample": 0.6181852622682978,
+      "mean_len_theory": 0.6181868129101109,
+      "kappa_mle": 999.9943906609471,
+      "samples_per_s": 29743.71860252934
+    }
+  ],
+  "clustering_digits_ari": {
+    "kmeans_raw": 0.6657284343995036,
+    "spherical_kmeans_proxy": 0.6713408320792897,
+    "vmf_mixture": 0.6403692465548474,
+    "vmf_kappas": [
+      33.9,
+      56.4,
+      65.1,
+      81.2,
+      81.8,
+      93.8,
+      114.2,
+      120.2,
+      120.3,
+      152.8
+    ]
+  },
+  "uncertainty_digits": {
+    "0": {
+      "accuracy": 0.9860917941585535,
+      "median_kappa": 451.383544921875,
+      "auroc_kappa_vs_correct": 0.8607898448519041,
+      "acc_low_kappa_half": 0.9722222222222222,
+      "acc_high_kappa_half": 1.0
+    },
+    "0.3": {
+      "accuracy": 0.9095966620305981,
+      "median_kappa": 456.0661926269531,
+      "auroc_kappa_vs_correct": 0.6054575394024936,
+      "acc_low_kappa_half": 0.8805555555555555,
+      "acc_high_kappa_half": 0.9387186629526463
+    },
+    "0.6": {
+      "accuracy": 0.631432545201669,
+      "median_kappa": 467.61761474609375,
+      "auroc_kappa_vs_correct": 0.5370667442440362,
+      "acc_low_kappa_half": 0.6166666666666667,
+      "acc_high_kappa_half": 0.6462395543175488
+    },
+    "1": {
+      "accuracy": 0.3894297635605007,
+      "median_kappa": 496.51031494140625,
+      "auroc_kappa_vs_correct": 0.5347949886104784,
+      "acc_low_kappa_half": 0.375,
+      "acc_high_kappa_half": 0.403899721448468
+    }
+  }
+}
