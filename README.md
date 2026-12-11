@@ -3,7 +3,8 @@
 Directional data lives on a sphere: normalised embeddings, unit-norm features, orientations, directions of motion. This library provides the distributions needed to model it and to quantify uncertainty about it, as standard `torch.distributions` objects.
 
 - **`VonMisesFisher(loc, concentration)`**: `log_prob`, `sample`, `rsample`, `mean`, `entropy`, batched, any dimension p.
-- **`HypersphericalUniform(p)`** and the KL divergence vMF ‖ uniform (registered with `torch.distributions.kl_divergence`).
+- **`PowerSpherical(loc, concentration)`** (De Cao & Aziz, 2020): same role as the vMF, no Bessel functions, exact and fully reparameterisable sampling in any dimension.
+- **`HypersphericalUniform(p)`** and closed-form KL divergences vMF ‖ vMF, vMF ‖ uniform and Power Spherical ‖ uniform, all registered with `torch.distributions.kl_divergence`.
 - **`log_iv(v, x)`**: a stable, differentiable log modified Bessel function, the hard part of the vMF normaliser in high dimension.
 - **`fit_vmf(x, weights)`**: maximum-likelihood mean direction and concentration (Banerjee approximation + Newton refinement).
 - **`VMFMixture(k)`**: EM for mixtures of vMFs (soft movMF), for clustering normalised embeddings.
@@ -28,6 +29,10 @@ Samples use Wood's (1994) rejection sampler for w = μᵀx, a uniform direction 
 
 `rsample` is differentiable with respect to the mean direction in every dimension. For **p = 3**, w has a closed-form inverse CDF, so `rsample` is also exactly reparameterised in κ (the pathwise gradient of E[w] matches the analytic derivative of A₃(κ) in the tests). For p ≠ 3 the κ gradient needs an implicit or score-function estimator, which is the next feature to add (see below).
 
+## Power Spherical: a Bessel-free alternative
+
+For Power Spherical, t = μᵀx follows 2·Beta(α, β) − 1 with α = (d−1)/2 + κ and β = (d−1)/2, so sampling needs no rejection step and the pathwise gradient in κ exists in every dimension (checked against the analytic derivative of E[μᵀx] = κ/(κ+d−1)). At matched mean resultant length, its samples agree with the target to the third decimal, and on CPU it samples at a similar speed to the vMF (4.7M/s in d = 3, 450k/s in d = 64, 24k/s in d = 1000). Its real advantage is gradients: use it when κ must be learned by backpropagation in high dimension.
+
 ## Results (`python run_all.py`, about 25 s on CPU)
 
 **Maximum likelihood.** κ̂ is within 0.5% of the true value whenever the signal exceeds sampling noise. At very low concentration in high dimension (p = 1000, κ = 1), the empirical mean length is dominated by its finite-sample floor ≈ 1/√n, so κ̂ is biased upward (7.1 instead of 1 with n = 20,000). That is a property of the estimator, not a bug, and a reason to report uncertainty on κ̂ itself.
@@ -50,7 +55,7 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 ## Roadmap
 
 - Implicit reparameterisation gradients for κ in any dimension (Figurnov et al., 2018), or the rejection-sampler gradients of Davidson et al. (2018).
-- KL divergence between two vMFs; Power Spherical distribution (De Cao & Aziz, 2020) as a fast, fully reparameterisable alternative; Bingham and angular central Gaussian distributions for axial data.
+- ~~KL divergence between two vMFs~~ and ~~Power Spherical distribution~~ (done in 0.2.0). Next: Bingham and angular central Gaussian distributions for axial data.
 - GPU-native `log_iv` (the current forward pass computes on CPU through SciPy).
 - Uncertainty toolkit: vMF ensembles, calibration metrics on the sphere, out-of-distribution scores.
 
@@ -58,7 +63,7 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 
 ```bash
 pip install -r requirements.txt
-pytest -q            # 29 tests: Bessel accuracy and gradients, normalisation on S¹ and S², sampler, MLE, reparameterisation, KL, mixtures
+pytest -q            # 35 tests: Bessel accuracy and gradients, normalisation, samplers, MLE, reparameterisation, KL (closed form vs Monte Carlo), Power Spherical, mixtures
 python run_all.py    # validation tables, clustering and uncertainty demos
 ```
 

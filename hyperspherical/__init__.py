@@ -5,7 +5,9 @@ from .vmf import VonMisesFisher
 from .uniform import HypersphericalUniform
 from .fit import fit_vmf, approx_kappa
 from .mixture import VMFMixture
+from .kl import kl_vmf_vmf
+from .power_spherical import PowerSpherical
 
 __all__ = ["log_iv", "bessel_ratio", "VonMisesFisher", "HypersphericalUniform",
-           "fit_vmf", "approx_kappa", "VMFMixture"]
-__version__ = "0.1.0"
+           "fit_vmf", "approx_kappa", "VMFMixture", "kl_vmf_vmf", "PowerSpherical"]
+__version__ = "0.2.0"

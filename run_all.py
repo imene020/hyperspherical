@@ -17,7 +17,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from hyperspherical import log_iv, VonMisesFisher, fit_vmf, VMFMixture
+from hyperspherical import log_iv, VonMisesFisher, PowerSpherical, fit_vmf, VMFMixture
 
 OUT = Path("results"); D = torch.float64
 
@@ -46,6 +46,24 @@ def sampler_check(n):
             rows.append({"p": p, "kappa": k, "mean_len_sample": s.mean(0).norm().item(),
                          "mean_len_theory": d.mean.norm().item(), "kappa_mle": k_hat.item(),
                          "samples_per_s": n / dt})
+    return rows
+
+
+def vmf_vs_power_spherical(n):
+    """Same mean resultant length, two families: sampling speed and agreement."""
+    rows = []
+    for p in [3, 64, 1000]:
+        k = 50.0
+        v = VonMisesFisher(torch.eye(p, dtype=D)[0], torch.tensor(k, dtype=D))
+        target = v.mean.norm().item()
+        # Power Spherical concentration with the same mean length: (a-b)/(a+b) = target
+        kp = target * (p - 1) / (1 - target)
+        ps = PowerSpherical(torch.eye(p, dtype=D)[0], torch.tensor(kp, dtype=D))
+        t = time.perf_counter(); v.sample((n,)); tv = time.perf_counter() - t
+        t = time.perf_counter(); s = ps.sample((n,)); tp = time.perf_counter() - t
+        rows.append({"p": p, "vmf_kappa": k, "ps_kappa": kp, "mean_len": target,
+                     "ps_sample_mean_len": s.mean(0).norm().item(),
+                     "vmf_samples_per_s": n / tv, "ps_samples_per_s": n / tp})
     return rows
 
 
@@ -126,6 +144,7 @@ def main(quick):
     OUT.mkdir(exist_ok=True)
     res = {"bessel_max_rel_error_vs_mpmath": bessel_accuracy(),
            "sampler": sampler_check(5000 if quick else 20000),
+           "vmf_vs_power_spherical": vmf_vs_power_spherical(5000 if quick else 20000),
            "clustering_digits_ari": clustering(),
            "uncertainty_digits": uncertainty(300 if quick else 2000)}
     figures(res["sampler"])
@@ -134,6 +153,9 @@ def main(quick):
          "## Sampler and MLE", "", "| p | κ | mean length (samples) | mean length (theory) | κ̂ (MLE) | samples/s |", "|---|---|---|---|---|---|"]
     for r in res["sampler"]:
         L.append(f"| {r['p']} | {r['kappa']:g} | {r['mean_len_sample']:.4f} | {r['mean_len_theory']:.4f} | {r['kappa_mle']:.1f} | {r['samples_per_s']:,.0f} |")
+    L += ["", "## vMF vs Power Spherical (matched mean length)", "", "| p | vMF κ | PS κ | mean length | PS sample mean length | vMF samples/s | PS samples/s |", "|---|---|---|---|---|---|---|"]
+    for r in res["vmf_vs_power_spherical"]:
+        L.append(f"| {r['p']} | {r['vmf_kappa']:g} | {r['ps_kappa']:.1f} | {r['mean_len']:.4f} | {r['ps_sample_mean_len']:.4f} | {r['vmf_samples_per_s']:,.0f} | {r['ps_samples_per_s']:,.0f} |")
     c = res["clustering_digits_ari"]
     L += ["", "## Clustering (sklearn digits, 10 classes, adjusted Rand index)", "",
           f"| k-means (raw) | k-means (L2-normalised) | vMF mixture (EM) |", "|---|---|---|",

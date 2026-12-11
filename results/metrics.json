@@ -4,130 +4,159 @@
     {
       "p": 3,
       "kappa": 1.0,
-      "mean_len_sample": 0.3164293146042628,
+      "mean_len_sample": 0.31300503813301034,
       "mean_len_theory": 0.3130352854993312,
-      "kappa_mle": 1.012327140887655,
-      "samples_per_s": 3847631.484605892
+      "kappa_mle": 0.9998903857495662,
+      "samples_per_s": 3514315.299806963
     },
     {
       "p": 3,
       "kappa": 10.0,
-      "mean_len_sample": 0.9002412749140195,
+      "mean_len_sample": 0.9003905242355712,
       "mean_len_theory": 0.9000000041223069,
-      "kappa_mle": 10.02418545107532,
-      "samples_per_s": 7399550.181237495
+      "kappa_mle": 10.039205146481912,
+      "samples_per_s": 5866991.776230955
     },
     {
       "p": 3,
       "kappa": 100.0,
-      "mean_len_sample": 0.9900114366294835,
+      "mean_len_sample": 0.9900661547090046,
       "mean_len_theory": 0.989999999999995,
-      "kappa_mle": 100.11449724120658,
-      "samples_per_s": 5792239.32606326
+      "kappa_mle": 100.66595268058617,
+      "samples_per_s": 8972206.795005139
     },
     {
       "p": 3,
       "kappa": 1000.0,
-      "mean_len_sample": 0.9990103650415307,
+      "mean_len_sample": 0.9989957788141008,
       "mean_len_theory": 0.9989999999999944,
-      "kappa_mle": 1010.4736008995865,
-      "samples_per_s": 6955290.3502509855
+      "kappa_mle": 995.7965576366291,
+      "samples_per_s": 7057436.95060991
     },
     {
       "p": 10,
       "kappa": 1.0,
-      "mean_len_sample": 0.09866351238382011,
+      "mean_len_sample": 0.09363886404413592,
       "mean_len_theory": 0.09917838239971269,
-      "kappa_mle": 0.9947231121786725,
-      "samples_per_s": 1405105.2673233615
+      "kappa_mle": 0.9432955752050003,
+      "samples_per_s": 1119539.7527294687
     },
     {
       "p": 10,
       "kappa": 10.0,
-      "mean_len_sample": 0.6320260007642682,
+      "mean_len_sample": 0.6337634997957287,
       "mean_len_theory": 0.633668391623305,
-      "kappa_mle": 9.941923201090761,
-      "samples_per_s": 825317.1993159743
+      "kappa_mle": 10.003377894846041,
+      "samples_per_s": 709537.4138904031
     },
     {
       "p": 10,
       "kappa": 100.0,
-      "mean_len_sample": 0.9557553094615583,
+      "mean_len_sample": 0.955870885364401,
       "mean_len_theory": 0.9557951728812452,
-      "kappa_mle": 99.90823615440347,
-      "samples_per_s": 972484.3810490894
+      "kappa_mle": 100.1747430493208,
+      "samples_per_s": 595606.2898288004
     },
     {
       "p": 10,
       "kappa": 1000.0,
-      "mean_len_sample": 0.9955192800898502,
+      "mean_len_sample": 0.9954993615645102,
       "mean_len_theory": 0.9955078828556903,
-      "kappa_mle": 1002.5480926099966,
-      "samples_per_s": 742494.374956
+      "kappa_mle": 998.103316672024,
+      "samples_per_s": 453709.7109463176
     },
     {
       "p": 100,
       "kappa": 1.0,
-      "mean_len_sample": 0.012522251691267283,
+      "mean_len_sample": 0.0111816689911204,
       "mean_len_theory": 0.009999019796335717,
-      "kappa_mle": 1.2524177071249651,
-      "samples_per_s": 314760.03112268675
+      "kappa_mle": 1.1183039794004013,
+      "samples_per_s": 207865.81928779246
     },
     {
       "p": 100,
       "kappa": 10.0,
-      "mean_len_sample": 0.09888301315564972,
+      "mean_len_sample": 0.09953190174427201,
       "mean_len_theory": 0.09903802650645954,
-      "kappa_mle": 9.984044651177964,
-      "samples_per_s": 385491.48815557716
+      "kappa_mle": 10.050843683294417,
+      "samples_per_s": 306101.5684797375
     },
     {
       "p": 100,
       "kappa": 100.0,
-      "mean_len_sample": 0.6204122513385927,
+      "mean_len_sample": 0.6190145911059751,
       "mean_len_theory": 0.6195656141853845,
-      "kappa_mle": 100.30644875125047,
-      "samples_per_s": 363251.8054611807
+      "kappa_mle": 99.80123516258062,
+      "samples_per_s": 262001.66415594306
     },
     {
       "p": 100,
       "kappa": 1000.0,
-      "mean_len_sample": 0.9517188067495279,
+      "mean_len_sample": 0.9517102058246535,
       "mean_len_theory": 0.9517008547077092,
-      "kappa_mle": 1000.381300894319,
-      "samples_per_s": 349118.9259482953
+      "kappa_mle": 1000.1985821234443,
+      "samples_per_s": 279563.63415559
     },
     {
       "p": 1000,
       "kappa": 1.0,
-      "mean_len_sample": 0.007208886444318618,
+      "mean_len_sample": 0.007081119988749895,
       "mean_len_theory": 0.0009999990019982344,
-      "kappa_mle": 7.2092603477422745,
-      "samples_per_s": 29885.216725119077
+      "kappa_mle": 7.081474361204713,
+      "samples_per_s": 22963.912426334628
     },
     {
       "p": 1000,
       "kappa": 10.0,
-      "mean_len_sample": 0.012436718533362267,
+      "mean_len_sample": 0.012347965052527414,
       "mean_len_theory": 0.009999002194764108,
-      "kappa_mle": 12.438638603110816,
-      "samples_per_s": 30245.907149552077
+      "kappa_mle": 12.349844303599529,
+      "samples_per_s": 22090.51750144282
     },
     {
       "p": 1000,
       "kappa": 100.0,
-      "mean_len_sample": 0.09944268454220717,
+      "mean_len_sample": 0.0993587576218133,
       "mean_len_theory": 0.09902139566536224,
-      "kappa_mle": 100.43391643863119,
-      "samples_per_s": 29805.672662416586
+      "kappa_mle": 100.3474652243405,
+      "samples_per_s": 24409.100468360248
     },
     {
       "p": 1000,
       "kappa": 1000.0,
-      "mean_len_sample": 0.6181852622682978,
+      "mean_len_sample": 0.6182629470483275,
       "mean_len_theory": 0.6181868129101109,
-      "kappa_mle": 999.9943906609471,
-      "samples_per_s": 29743.71860252934
+      "kappa_mle": 1000.2754623552989,
+      "samples_per_s": 25223.352248161358
+    }
+  ],
+  "vmf_vs_power_spherical": [
+    {
+      "p": 3,
+      "vmf_kappa": 50.0,
+      "ps_kappa": 97.99999999998215,
+      "mean_len": 0.9799999999999964,
+      "ps_sample_mean_len": 0.9798132105228953,
+      "vmf_samples_per_s": 7350047.095398372,
+      "ps_samples_per_s": 4736093.054747025
+    },
+    {
+      "p": 64,
+      "vmf_kappa": 50.0,
+      "ps_kappa": 76.81187190407037,
+      "mean_len": 0.5493944888798398,
+      "ps_sample_mean_len": 0.549089073187108,
+      "vmf_samples_per_s": 375537.8194467741,
+      "ps_samples_per_s": 450328.679141384
+    },
+    {
+      "p": 1000,
+      "vmf_kappa": 50.0,
+      "ps_kappa": 52.441559300302565,
+      "mean_len": 0.049875866933774785,
+      "ps_sample_mean_len": 0.05030130088670999,
+      "vmf_samples_per_s": 25383.57858551418,
+      "ps_samples_per_s": 24435.80699756574
     }
   ],
   "clustering_digits_ari": {
