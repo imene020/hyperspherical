@@ -27,13 +27,13 @@ The vMF density on S^{p-1} is C_p(κ)·exp(κ μᵀx) with C_p(κ) = κ^{p/2−1
 
 Samples use Wood's (1994) rejection sampler for w = μᵀx, a uniform direction in the orthogonal complement, and a Householder reflection e₁ → μ. Sampled mean resultant lengths match the theoretical A_p(κ) = I_{p/2}/I_{p/2−1} to the third decimal from p = 3 to p = 1000 and κ = 1 to 1000; throughput ranges from about 22,000 samples/s (p = 1000) to millions per second (p = 3) on CPU.
 
-`rsample` is differentiable with respect to the mean direction in every dimension. For **p = 3**, w has a closed-form inverse CDF, so `rsample` is also exactly reparameterised in κ (the pathwise gradient of E[w] matches the analytic derivative of A₃(κ) in the tests). For p ≠ 3 the κ gradient needs an implicit or score-function estimator, which is the next feature to add (see below).
+`rsample` is differentiable with respect to both the mean direction and κ in every dimension. For **p = 3**, w has a closed-form inverse CDF. For **p ≠ 3**, κ gets **implicit reparameterisation gradients** (Figurnov, Mohamed & Mnih, 2018): differentiating F(w; κ) = u gives dw/dκ = −(∂F/∂κ)/f(w; κ), with ∂F/∂κ(w) = ∫₋₁ʷ (t − A_p(κ)) f(t) dt evaluated on an adaptive grid. The pathwise gradient of E[w] matches the analytic dA_p/dκ = 1 − A² − (p−1)A/κ, and the gradient of an expected loss matches central finite differences, both within a few percent (tests).
 
 ## Power Spherical: a Bessel-free alternative
 
 For Power Spherical, t = μᵀx follows 2·Beta(α, β) − 1 with α = (d−1)/2 + κ and β = (d−1)/2, so sampling needs no rejection step and the pathwise gradient in κ exists in every dimension (checked against the analytic derivative of E[μᵀx] = κ/(κ+d−1)). At matched mean resultant length, its samples agree with the target to the third decimal, and on CPU it samples at a similar speed to the vMF (4.7M/s in d = 3, 450k/s in d = 64, 24k/s in d = 1000). Its real advantage is gradients: use it when κ must be learned by backpropagation in high dimension.
 
-## Results (`python run_all.py`, about 25 s on CPU)
+## Results (`python run_all.py`, about 1 minute on CPU)
 
 **Maximum likelihood.** κ̂ is within 0.5% of the true value whenever the signal exceeds sampling noise. At very low concentration in high dimension (p = 1000, κ = 1), the empirical mean length is dominated by its finite-sample floor ≈ 1/√n, so κ̂ is biased upward (7.1 instead of 1 with n = 20,000). That is a property of the estimator, not a bug, and a reason to report uncertainty on κ̂ itself.
 
@@ -48,22 +48,33 @@ For Power Spherical, t = μᵀx follows 2·Beta(α, β) − 1 with α = (d−1)/
 | 0.6 | 0.631 | 468 | 0.537 |
 | 1.0 | 0.389 | 497 | 0.535 |
 
-In distribution, κ separates correct from wrong predictions well (AUROC 0.86; the high-κ half is 100% accurate). Under input corruption, though, κ does **not** fall: the model stays confidently wrong, the well-known failure of a single learned confidence head on distribution shift. This is exactly why principled uncertainty quantification on the sphere (ensembles of vMFs, Bayesian or evidential priors on κ, calibration) is worth a dedicated library.
+In distribution, κ separates correct from wrong predictions well (AUROC 0.86; the high-κ half is 100% accurate). Under input corruption, though, κ does **not** fall: the model stays confidently wrong, the well-known failure of a single learned confidence head on distribution shift.
+
+**A deep ensemble of 5 vMF heads fixes the ranking problem.** Disagreement between members, 1 − ‖mean predicted direction‖, grows 26-fold as noise increases (0.0037 → 0.0969), and it ranks errors much better than κ at every noise level:
+
+| Input noise σ | Ensemble accuracy | Mean disagreement | AUROC (agreement → correct) | AUROC of single-model κ |
+|---|---|---|---|---|
+| 0 | 0.979 | 0.0037 | **0.973** | 0.861 |
+| 0.3 | 0.765 | 0.0441 | **0.836** | 0.605 |
+| 0.6 | 0.469 | 0.0819 | **0.693** | 0.537 |
+| 1.0 | 0.293 | 0.0969 | **0.605** | 0.535 |
+
+(The ensemble members were trained without the input-noise augmentation used for the single model, so their accuracy under noise is lower; the comparison of interest is the uncertainty ranking.)
 
 ![vMF samples on S²](results/vmf_samples_s2.png)
 
 ## Roadmap
 
-- Implicit reparameterisation gradients for κ in any dimension (Figurnov et al., 2018), or the rejection-sampler gradients of Davidson et al. (2018).
+- ~~Implicit reparameterisation gradients for κ in any dimension~~ (done in 0.3.0). Next: a vectorised, GPU-friendly version of the implicit gradient.
 - ~~KL divergence between two vMFs~~ and ~~Power Spherical distribution~~ (done in 0.2.0). Next: Bingham and angular central Gaussian distributions for axial data.
 - GPU-native `log_iv` (the current forward pass computes on CPU through SciPy).
-- Uncertainty toolkit: vMF ensembles, calibration metrics on the sphere, out-of-distribution scores.
+- Uncertainty toolkit: ~~vMF ensembles~~ (example in 0.3.0), calibration metrics on the sphere, out-of-distribution scores.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-pytest -q            # 35 tests: Bessel accuracy and gradients, normalisation, samplers, MLE, reparameterisation, KL (closed form vs Monte Carlo), Power Spherical, mixtures
+pytest -q            # 37 tests: Bessel accuracy and gradients, normalisation, samplers, MLE, reparameterisation, KL (closed form vs Monte Carlo), Power Spherical, mixtures
 python run_all.py    # validation tables, clustering and uncertainty demos
 ```
 

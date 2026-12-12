@@ -10,14 +10,15 @@ Gaussian with variance 1/kappa in the tangent space.
 Sampling uses Wood's (1994) rejection sampler for w = muᵀx, then a uniform
 direction orthogonal to e1 and a Householder reflection e1 -> mu.
 For p = 3 the marginal of w has a closed-form inverse CDF, so `rsample` is
-fully reparameterised (gradients w.r.t. both mu and kappa). For p != 3,
-`rsample` is reparameterised in mu only (kappa gets no pathwise gradient);
-use the score-function or an implicit-gradient estimator for kappa.
+fully reparameterised. For p != 3, `rsample` attaches implicit
+reparameterisation gradients for kappa (Figurnov et al., 2018; see
+implicit.py), so it is differentiable in both mu and kappa in any dimension.
 """
 import math
 import torch
 from torch.distributions import Distribution, constraints
 from .bessel import log_iv, bessel_ratio
+from .implicit import implicit_w
 
 
 class VonMisesFisher(Distribution):
@@ -81,7 +82,7 @@ class VonMisesFisher(Distribution):
         shape = torch.Size(sample_shape) + self.batch_shape
         w = self._sample_w(shape).to(self.loc.dtype)
         if self.p != 3:
-            w = w.detach()
+            w = implicit_w(w.detach(), self.concentration, self.p) if self.concentration.requires_grad else w.detach()
         v = torch.randn(shape + (self.p,), dtype=self.loc.dtype, device=self.loc.device)
         v[..., 0] = 0
         v = v / v.norm(dim=-1, keepdim=True)

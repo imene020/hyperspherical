@@ -128,6 +128,40 @@ def uncertainty(epochs):
     return out
 
 
+def uncertainty_ensemble(epochs, m=5):
+    """Deep ensemble of vMF heads: train m networks with different seeds and
+    measure their disagreement, 1 - ||mean of the predicted directions||.
+    Unlike a single learned kappa, disagreement should grow under shift."""
+    X, y = load_digits(return_X_y=True)
+    X = (X / 16.0).astype(np.float32)
+    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.4, random_state=0, stratify=y)
+    Xtr, Xte, ytr, yte = map(torch.tensor, (Xtr, Xte, ytr, yte))
+    torch.manual_seed(0)
+    protos = F.normalize(torch.randn(10, 16), dim=-1)
+    nets = []
+    for seed in range(m):
+        torch.manual_seed(100 + seed)
+        net = Net(64); opt = torch.optim.Adam(net.parameters(), 1e-3, weight_decay=1e-4)
+        for _ in range(epochs):
+            opt.zero_grad(); idx = torch.randint(len(Xtr), (256,))
+            mu, k = net(Xtr[idx])
+            (-VonMisesFisher(mu.double(), k.double()).log_prob(protos[ytr[idx]].double()).mean()).backward(); opt.step()
+        net.eval(); nets.append(net)
+    out = {}
+    for noise in [0.0, 0.3, 0.6, 1.0]:
+        g = torch.Generator().manual_seed(1)
+        xt = Xte + noise * torch.randn(Xte.shape, generator=g)
+        with torch.no_grad():
+            mus = torch.stack([n(xt)[0] for n in nets])
+        mbar = mus.mean(0)
+        dis = (1 - mbar.norm(dim=-1)).numpy()
+        pred = (F.normalize(mbar, dim=-1) @ protos.T).argmax(1)
+        correct = (pred == yte).numpy()
+        out[f"{noise:g}"] = {"accuracy": float(correct.mean()), "mean_disagreement": float(dis.mean()),
+                             "auroc_agreement_vs_correct": float(roc_auc_score(correct, -dis)) if 0 < correct.mean() < 1 else None}
+    return out
+
+
 def figures(samp):
     torch.manual_seed(0)
     fig = plt.figure(figsize=(9, 3.2))
@@ -146,7 +180,8 @@ def main(quick):
            "sampler": sampler_check(5000 if quick else 20000),
            "vmf_vs_power_spherical": vmf_vs_power_spherical(5000 if quick else 20000),
            "clustering_digits_ari": clustering(),
-           "uncertainty_digits": uncertainty(300 if quick else 2000)}
+           "uncertainty_digits": uncertainty(300 if quick else 2000),
+           "uncertainty_ensemble_digits": uncertainty_ensemble(300 if quick else 1500)}
     figures(res["sampler"])
     (OUT / "metrics.json").write_text(json.dumps(res, indent=2))
     L = ["# Results", "", f"Max relative error of log I_v(x) vs mpmath on v ∈ [0, 1023], x ∈ [1e-3, 5000]: **{res['bessel_max_rel_error_vs_mpmath']:.1e}**", "",
@@ -165,6 +200,10 @@ def main(quick):
     for n, r in res["uncertainty_digits"].items():
         au = "–" if r["auroc_kappa_vs_correct"] is None else f"{r['auroc_kappa_vs_correct']:.3f}"
         L.append(f"| {n} | {r['accuracy']:.3f} | {r['median_kappa']:.1f} | {au} | {r['acc_low_kappa_half']:.3f} | {r['acc_high_kappa_half']:.3f} |")
+    L += ["", "## Deep ensemble of vMF heads (5 networks)", "", "| Input noise σ | Ensemble accuracy | Mean disagreement | AUROC (agreement → correct) |", "|---|---|---|---|"]
+    for n, r in res["uncertainty_ensemble_digits"].items():
+        au = "–" if r["auroc_agreement_vs_correct"] is None else f"{r['auroc_agreement_vs_correct']:.3f}"
+        L.append(f"| {n} | {r['accuracy']:.3f} | {r['mean_disagreement']:.4f} | {au} |")
     (OUT / "REPORT.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
