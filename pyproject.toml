@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperspherical"
+version = "0.3.0"
+description = "von Mises-Fisher and Power Spherical distributions in PyTorch"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Imene Guizani"}]
+requires-python = ">=3.9"
+dependencies = ["torch>=2.2", "numpy>=1.26", "scipy>=1.11"]
+
+[tool.setuptools]
+packages = ["hyperspherical"]

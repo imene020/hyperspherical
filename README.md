@@ -19,6 +19,10 @@ d.log_prob(x)                   # exact log-density
 mu_hat, kappa_hat = fit_vmf(x)  # ≈ mu, ≈ 500
 ```
 
+See `examples/quickstart.py` for a tour (density, fitting, KL, gradients, mixtures), and `CHANGELOG.md` for versions.
+
+Install with `pip install -e .`, then see `examples/quickstart.py` for a tour (density, fitting, KL, gradients, mixtures) and `CHANGELOG.md` for versions.
+
 ## The numerical core
 
 The vMF density on S^{p-1} is C_p(κ)·exp(κ μᵀx) with C_p(κ) = κ^{p/2−1} / ((2π)^{p/2} I_{p/2−1}(κ)). For p in the hundreds, I_{p/2−1}(κ) overflows or underflows double precision (I_511(0.01) ≈ 10^−2340). `log_iv` uses SciPy's exponentially scaled `ive` where it is representable and otherwise the uniform asymptotic (Debye) expansion with two correction terms. Against 50-digit `mpmath` values over v ∈ [0, 1023] and x ∈ [10⁻³, 5000], the **maximum relative error is 2.5 × 10⁻¹³**. Gradients use d/dx log I_v(x) = I_{v+1}(x)/I_v(x) + v/x and pass `torch.autograd.gradcheck`.
@@ -73,7 +77,7 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 ## Run it
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt && pip install -e .
 pytest -q            # 37 tests: Bessel accuracy and gradients, normalisation, samplers, MLE, reparameterisation, KL (closed form vs Monte Carlo), Power Spherical, mixtures
 python run_all.py    # validation tables, clustering and uncertainty demos
 ```
