@@ -19,9 +19,7 @@ d.log_prob(x)                   # exact log-density
 mu_hat, kappa_hat = fit_vmf(x)  # ≈ mu, ≈ 500
 ```
 
-See `examples/quickstart.py` for a tour (density, fitting, KL, gradients, mixtures), and `CHANGELOG.md` for versions.
-
-Install with `pip install -e .`, then see `examples/quickstart.py` for a tour (density, fitting, KL, gradients, mixtures) and `CHANGELOG.md` for versions.
+`examples/quickstart.py` covers density, fitting, KL, gradients and mixtures; `CHANGELOG.md` lists the versions.
 
 ## The numerical core
 
@@ -35,9 +33,9 @@ Samples use Wood's (1994) rejection sampler for w = μᵀx, a uniform direction 
 
 ## Power Spherical: a Bessel-free alternative
 
-For Power Spherical, t = μᵀx follows 2·Beta(α, β) − 1 with α = (d−1)/2 + κ and β = (d−1)/2, so sampling needs no rejection step and the pathwise gradient in κ exists in every dimension (checked against the analytic derivative of E[μᵀx] = κ/(κ+d−1)). At matched mean resultant length, its samples agree with the target to the third decimal, and on CPU it samples at a similar speed to the vMF (4.7M/s in d = 3, 450k/s in d = 64, 24k/s in d = 1000). Its real advantage is gradients: use it when κ must be learned by backpropagation in high dimension.
+For Power Spherical, t = μᵀx follows 2·Beta(α, β) − 1 with α = (d−1)/2 + κ and β = (d−1)/2, so sampling needs no rejection step and the pathwise gradient in κ exists in every dimension (checked against the analytic derivative of E[μᵀx] = κ/(κ+d−1)). At matched mean resultant length, its samples agree with the target to the third decimal, and on CPU it samples at a similar speed to the vMF (4.7M/s in d = 3, 450k/s in d = 64, 24k/s in d = 1000). Its real advantage is gradients, when κ is learned by backpropagation in high dimension.
 
-## Results (`python run_all.py`, about 1 minute on CPU)
+## Results
 
 **Maximum likelihood.** κ̂ is within 0.5% of the true value whenever the signal exceeds sampling noise. At very low concentration in high dimension (p = 1000, κ = 1), the empirical mean length is dominated by its finite-sample floor ≈ 1/√n, so κ̂ is biased upward (7.1 instead of 1 with n = 20,000). That is a property of the estimator, not a bug, and a reason to report uncertainty on κ̂ itself.
 
@@ -73,14 +71,6 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 - ~~KL divergence between two vMFs~~ and ~~Power Spherical distribution~~ (done in 0.2.0). Next: Bingham and angular central Gaussian distributions for axial data.
 - GPU-native `log_iv` (the current forward pass computes on CPU through SciPy).
 - Uncertainty toolkit: ~~vMF ensembles~~ (example in 0.3.0), calibration metrics on the sphere, out-of-distribution scores.
-
-## Run it
-
-```bash
-pip install -r requirements.txt && pip install -e .
-pytest -q            # 37 tests: Bessel accuracy and gradients, normalisation, samplers, MLE, reparameterisation, KL (closed form vs Monte Carlo), Power Spherical, mixtures
-python run_all.py    # validation tables, clustering and uncertainty demos
-```
 
 ## Author
 
