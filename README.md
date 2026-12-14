@@ -68,6 +68,7 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 ## Reproducing the results
 
 ```bash
+pip install -r requirements.txt
 pip install -e .
 pytest -q
 python run_all.py
