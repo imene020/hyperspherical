@@ -65,6 +65,16 @@ In distribution, κ separates correct from wrong predictions well (AUROC 0.86; t
 
 ![vMF samples on S²](results/vmf_samples_s2.png)
 
+## Reproducing the results
+
+```bash
+pip install -e .
+pytest -q
+python run_all.py
+```
+
+`run_all.py` writes the tables to `results/REPORT.md` and takes a couple of minutes on a CPU.
+
 ## Roadmap
 
 - ~~Implicit reparameterisation gradients for κ in any dimension~~ (done in 0.3.0). Next: a vectorised, GPU-friendly version of the implicit gradient.
